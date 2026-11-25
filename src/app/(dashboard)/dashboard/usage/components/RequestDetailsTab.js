@@ -7,7 +7,7 @@ import Drawer from "@/shared/components/Drawer";
 import Pagination from "@/shared/components/Pagination";
 import { cn } from "@/shared/utils/cn";
 import { AI_PROVIDERS, getProviderByAlias } from "@/shared/constants/providers";
-import { getInputTokens, getOutputTokens, getCachedTokens, getCacheCreationTokens } from "./tokenDisplay";
+import { getInputTokens, getOutputTokens, getCachedTokens, getCacheCreationTokens, getCacheHitRatio } from "./tokenDisplay";
 
 let providerNameCache = null;
 let providerNodesCache = null;
@@ -472,17 +472,23 @@ export default function RequestDetailsTab() {
                   <span className="text-text-muted">Cached Tokens:</span>{" "}
                   <span className="text-text-main font-mono">
                     {getCachedTokens(selectedDetail.tokens).toLocaleString()}
+                    {getCacheHitRatio(selectedDetail.tokens) != null && (
+                      <span className="ml-1 text-text-muted">
+                        ({getCacheHitRatio(selectedDetail.tokens)}% of input served from the provider&apos;s prompt cache)
+                      </span>
+                    )}
                   </span>
                 </div>
               )}
-              {getCacheCreationTokens(selectedDetail.tokens) > 0 && (
-                <div>
-                  <span className="text-text-muted">Cache Creation:</span>{" "}
-                  <span className="text-text-main font-mono">
-                    {getCacheCreationTokens(selectedDetail.tokens).toLocaleString()}
-                  </span>
-                </div>
-              )}
+              <div>
+                <span className="text-text-muted">Cache Creation:</span>{" "}
+                <span className="text-text-main font-mono">
+                  {getCacheCreationTokens(selectedDetail.tokens).toLocaleString()}
+                </span>
+                <span className="ml-1 text-text-muted">
+                  (tokens written INTO the cache this turn — 0 when the provider does not report a cache write, e.g. MiniMax)
+                </span>
+              </div>
               <div>
                 <span className="text-text-muted">Output Tokens:</span>{" "}
                 <span className="text-text-main font-mono">

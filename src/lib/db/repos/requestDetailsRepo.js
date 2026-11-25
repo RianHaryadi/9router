@@ -68,7 +68,7 @@ function sanitizeHeaders(headers) {
   return sanitized;
 }
 
-export const __test__ = { sanitizeHeaders };
+export const __test__ = { sanitizeHeaders, truncateField };
 
 function generateDetailId(model) {
   const timestamp = new Date().toISOString();
@@ -77,12 +77,61 @@ function generateDetailId(model) {
   return `${timestamp}-${random}-${modelPart}`;
 }
 
+/**
+ * Shrink a value while KEEPING ITS SHAPE.
+ *
+ * The whole-object replacement ({"_truncated":true,"_preview":"..."}) destroyed
+ * the request structure: the panel could not show the messages, and
+ * POST /api/usage/request-details/:id/replay answered "Stored request has no
+ * messages to replay" for every request whose body exceeded the cap — because
+ * the stored `request` had no `messages` array left, only a preview string.
+ *
+ * Structure-preserving truncation keeps every key and every array length, and
+ * cuts only the long STRING leaves. The shape survives, so the panel can
+ * render the prompt and the replay endpoint can rebuild the request.
+ */
+function shrinkValue(value, limit, depth = 0) {
+  if (depth > 12) return "[deep]";
+  if (typeof value === "string") {
+    if (value.length <= limit) return value;
+    const head = value.slice(0, limit);
+    const tail = limit > 0 ? value.slice(-Math.min(limit, 2_000)) : "";
+    const elided = value.length - head.length - tail.length;
+    return `${head}\n… [${elided.toLocaleString("en-US")} chars elided] …\n${tail}`;
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => shrinkValue(v, limit, depth + 1));
+  }
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = shrinkValue(v, limit, depth + 1);
+    return out;
+  }
+  return value;
+}
+
 function truncateField(obj, maxSize) {
   const str = JSON.stringify(obj || {});
-  if (str.length > maxSize) {
-    return { _truncated: true, _originalSize: str.length, _preview: str.substring(0, 200) };
+  if (str.length <= maxSize) return obj || {};
+
+  // Shrink the string leaves until the whole fits the cap. Each pass halves
+  // the leaf budget, so a 2 MB body lands inside the cap in a few rounds
+  // instead of guessing one number up front.
+  let leafLimit = 4_096;
+  let shrunk = null;
+  for (let i = 0; i < 12; i++) {
+    shrunk = shrinkValue(obj || {}, leafLimit);
+    if (JSON.stringify(shrunk).length <= maxSize) break;
+    leafLimit = Math.floor(leafLimit / 2);
+    if (leafLimit < 32) break;
   }
-  return obj || {};
+
+  const out = {
+    _truncated: true,
+    _originalSize: str.length,
+    ...(shrunk && typeof shrunk === "object" && !Array.isArray(shrunk) ? shrunk : { _value: shrunk }),
+  };
+  return out;
 }
 
 async function flushToDatabase() {

@@ -29,7 +29,13 @@ export async function POST(request, { params }) {
     return NextResponse.json({ error: "Request detail not found" }, { status: 404 });
   }
 
-  const stored = detail.request || {};
+  const stored = { ...(detail.request || {}) };
+  // The stored body may carry the truncation bookkeeping and, for a truncated
+  // request, elided string leaves. Both are router metadata, not part of the
+  // model request — sending them upstream is noise.
+  delete stored._truncated;
+  delete stored._originalSize;
+
   const model = stored.model || detail.model;
   if (!model) {
     return NextResponse.json({ error: "Stored request has no model to replay" }, { status: 422 });

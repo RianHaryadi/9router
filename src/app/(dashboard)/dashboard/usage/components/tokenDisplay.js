@@ -6,6 +6,18 @@ export function getCacheCreationTokens(tokens) {
   return tokens?.cache_creation_input_tokens || 0;
 }
 
+/**
+ * Share of the input tokens that were served FROM the provider's prompt cache.
+ * The canonical storage keeps prompt_tokens cache-inclusive, so the ratio is
+ * cached / prompt.
+ */
+export function getCacheHitRatio(tokens) {
+  const prompt = tokens?.prompt_tokens || tokens?.input_tokens || 0;
+  if (!prompt) return null;
+  const cached = getCachedTokens(tokens);
+  return Math.min(100, Math.round((cached / prompt) * 100));
+}
+
 export function getInputTokens(tokens) {
   const prompt = tokens?.prompt_tokens || tokens?.input_tokens || 0;
   // Canonical storage keeps prompt cache-inclusive. Legacy Claude rows may have
