@@ -108,7 +108,9 @@ export default function RequestDetailsTab() {
     endDate: ""
   });
   // Owner toggle: request the stored prompt/response bodies.
-  const [showContent, setShowContent] = useState(false);
+  // ponytail: default ON (owner box); if a shared/team dashboard ever needs a
+  // per-user choice, gate this on a persisted profile setting instead.
+  const [showContent, setShowContent] = useState(true);
 
   const fetchProviders = useCallback(async () => {
     try {
@@ -602,7 +604,7 @@ export default function RequestDetailsTab() {
                       <span className="material-symbols-outlined text-[16px]">psychology</span>
                       Thinking Process
                     </h4>
-                    <pre className="max-h-[200px] max-w-full overflow-auto rounded-lg border border-warning bg-warning p-3 font-mono text-xs text-warning sm:p-4">
+                    <pre className="max-h-[200px] max-w-full overflow-auto rounded-lg border border-warning bg-warning/15 p-3 font-mono text-xs text-warning sm:p-4">
                       {selectedDetail.response.thinking}
                     </pre>
                   </div>
