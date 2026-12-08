@@ -1,0 +1,8 @@
+?? .loop/scratch/t8-status.txt
+?? .loop/scratch/watch_t8_gates.py
+?? .loop/scratch/watch_t8_publish.py
+?? .loop/tasks/T8-dockerhub-publish.dispatch.md
+?? .loop/tasks/T8-release-publish.dispatch.md
+?? .loop/tasks/T8-release-publish.result.md
+?? .loop/tasks/T8-vps-preflight.dispatch.md
+?? .loop/tasks/T8-vps-preflight.result.md
