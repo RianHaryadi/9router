@@ -12,12 +12,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import Card from "@/shared/components/Card";
-
-const fmtTokens = (n) => {
-  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n || 0);
-};
+import { fmtCompactTokens } from "./tokenDisplay";
 
 const fmtCost = (n) => `$${(n || 0).toFixed(4)}`;
 const fmtRequests = (n) => String(n || 0);
@@ -29,7 +24,7 @@ const VIEW_MODES = [
 ];
 
 const VIEW_CONFIG = {
-  tokens:   { dataKey: "tokens",   color: "var(--chart-1)", gradId: "gradTokens",   formatter: fmtTokens,   label: "Tokens" },
+  tokens:   { dataKey: "tokens",   color: "var(--chart-1)", gradId: "gradTokens",   formatter: fmtCompactTokens, label: "Tokens" },
   requests: { dataKey: "requests", color: "var(--chart-2)", gradId: "gradRequests", formatter: fmtRequests, label: "Requests" },
   cost:     { dataKey: "cost",     color: "var(--chart-3)", gradId: "gradCost",     formatter: fmtCost,     label: "Cost" },
 };

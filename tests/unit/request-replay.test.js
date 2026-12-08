@@ -79,4 +79,28 @@ describe("request replay route", () => {
     const response = await POST(replayRequest(), { params: { id: "abc" } });
     expect(response.status).toBe(502);
   });
+
+  it("replays a TRUNCATED request: messages survive the shape-preserving truncation", async () => {
+    usageDb.getRequestDetailById.mockResolvedValue({
+      id: "abc",
+      model: "minimax-code-global",
+      request: {
+        _truncated: true,
+        _originalSize: 900_000,
+        model: "minimax-code-global",
+        stream: true,
+        messages: [{ role: "user", content: "orig … elided … tail" }],
+      },
+    });
+    dashboardChat.dispatchDashboardChat.mockResolvedValue(Response.json({ ok: true }));
+
+    const response = await POST(replayRequest(), { params: { id: "abc" } });
+    expect(response.status).toBe(200);
+    const [forwarded] = dashboardChat.dispatchDashboardChat.mock.calls[0];
+    const body = await forwarded.json();
+    expect(body.messages).toEqual([{ role: "user", content: "orig … elided … tail" }]);
+    // The truncation bookkeeping is router metadata, not part of the request.
+    expect(body._truncated).toBeUndefined();
+    expect(body._originalSize).toBeUndefined();
+  });
 });

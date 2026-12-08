@@ -7,7 +7,7 @@ import Drawer from "@/shared/components/Drawer";
 import Pagination from "@/shared/components/Pagination";
 import { cn } from "@/shared/utils/cn";
 import { AI_PROVIDERS, getProviderByAlias } from "@/shared/constants/providers";
-import { getInputTokens, getOutputTokens, getCachedTokens, getCacheCreationTokens } from "./tokenDisplay";
+import { getInputTokens, getOutputTokens, getCachedTokens, getCacheCreationTokens, getCacheHitRatio } from "./tokenDisplay";
 
 let providerNameCache = null;
 let providerNodesCache = null;
@@ -108,7 +108,9 @@ export default function RequestDetailsTab() {
     endDate: ""
   });
   // Owner toggle: request the stored prompt/response bodies.
-  const [showContent, setShowContent] = useState(false);
+  // ponytail: default ON (owner box); if a shared/team dashboard ever needs a
+  // per-user choice, gate this on a persisted profile setting instead.
+  const [showContent, setShowContent] = useState(true);
 
   const fetchProviders = useCallback(async () => {
     try {
@@ -472,17 +474,23 @@ export default function RequestDetailsTab() {
                   <span className="text-text-muted">Cached Tokens:</span>{" "}
                   <span className="text-text-main font-mono">
                     {getCachedTokens(selectedDetail.tokens).toLocaleString()}
+                    {getCacheHitRatio(selectedDetail.tokens) != null && (
+                      <span className="ml-1 text-text-muted">
+                        ({getCacheHitRatio(selectedDetail.tokens)}% of input served from the provider&apos;s prompt cache)
+                      </span>
+                    )}
                   </span>
                 </div>
               )}
-              {getCacheCreationTokens(selectedDetail.tokens) > 0 && (
-                <div>
-                  <span className="text-text-muted">Cache Creation:</span>{" "}
-                  <span className="text-text-main font-mono">
-                    {getCacheCreationTokens(selectedDetail.tokens).toLocaleString()}
-                  </span>
-                </div>
-              )}
+              <div>
+                <span className="text-text-muted">Cache Creation:</span>{" "}
+                <span className="text-text-main font-mono">
+                  {getCacheCreationTokens(selectedDetail.tokens).toLocaleString()}
+                </span>
+                <span className="ml-1 text-text-muted">
+                  (tokens written INTO the cache this turn — 0 when the provider does not report a cache write, e.g. MiniMax)
+                </span>
+              </div>
               <div>
                 <span className="text-text-muted">Output Tokens:</span>{" "}
                 <span className="text-text-main font-mono">
@@ -596,7 +604,7 @@ export default function RequestDetailsTab() {
                       <span className="material-symbols-outlined text-[16px]">psychology</span>
                       Thinking Process
                     </h4>
-                    <pre className="max-h-[200px] max-w-full overflow-auto rounded-lg border border-warning bg-warning p-3 font-mono text-xs text-warning sm:p-4">
+                    <pre className="max-h-[200px] max-w-full overflow-auto rounded-lg border border-warning bg-warning/15 p-3 font-mono text-xs text-warning sm:p-4">
                       {selectedDetail.response.thinking}
                     </pre>
                   </div>

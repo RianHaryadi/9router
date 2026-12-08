@@ -7,6 +7,9 @@ export function usesAwsCredentialForm(provider) {
 // Secrets that live inside providerSpecificData. The connection response is
 // what the dashboard reads, and the dashboard is reachable by anyone who
 // knows the dashboard password — these must never travel with it.
+//
+// opendesignControlKey joined the list with upstream's OpenDesign provider:
+// the quota read uses a separate control key that must stay server-side.
 const PROVIDER_SPECIFIC_SECRETS = [
   "copilotToken",
   "sessionToken",
@@ -16,6 +19,7 @@ const PROVIDER_SPECIFIC_SECRETS = [
   "apiKey",
   "passToken",
   "mimoPassToken",
+  "opendesignControlKey",
 ];
 
 export function toProviderConnectionResponse(connection) {

@@ -260,8 +260,14 @@ export function createSSEStream(options = {}) {
               }
 
               const delta = parsed.choices?.[0]?.delta;
-              const content = delta?.content;
-              const reasoning = delta?.reasoning_content;
+              // Passthrough does not translate, so the chunk keeps the PROVIDER's
+              // shape. Claude-format providers send
+              // {type:"content_block_delta", delta:{type:"text_delta", text}}
+              // — reading only choices[0].delta.content left accumulatedContent
+              // empty for every Claude-format stream, so the stored request
+              // detail showed "[Empty streaming response]" for the whole reply.
+              const content = delta?.content ?? parsed.delta?.text;
+              const reasoning = delta?.reasoning_content ?? parsed.delta?.thinking;
               if (content && typeof content === "string") {
                 totalContentLength += content.length;
                 accumulatedContent += content;

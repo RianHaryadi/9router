@@ -1,0 +1,143 @@
+The push refers to repository [docker.io/teamdevfotre/9router]
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+2a9491572f6e: Waiting
+1a9d56d4b0cb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+df11f9b3da94: Waiting
+071409a40254: Waiting
+2a9491572f6e: Layer already exists
+1a9d56d4b0cb: Waiting
+44136fa355b3: Already exists
+881fc932939e: Waiting
+1a9d56d4b0cb: Waiting
+881fc932939e: Waiting
+df11f9b3da94: Waiting
+071409a40254: Waiting
+df11f9b3da94: Waiting
+071409a40254: Waiting
+1a9d56d4b0cb: Waiting
+881fc932939e: Waiting
+4f4fb700ef54: Waiting
+1a9d56d4b0cb: Already exists
+c56d0dfc3cd3: Waiting
+881fc932939e: Waiting
+df11f9b3da94: Waiting
+071409a40254: Waiting
+4f4fb700ef54: Waiting
+c56d0dfc3cd3: Waiting
+881fc932939e: Waiting
+df11f9b3da94: Waiting
+071409a40254: Waiting
+071409a40254: Waiting
+4f4fb700ef54: Waiting
+c56d0dfc3cd3: Waiting
+881fc932939e: Waiting
+df11f9b3da94: Waiting
+59115c13acf0: Waiting
+4f4fb700ef54: Layer already exists
+5ebebfbfb8d7: Waiting
+c56d0dfc3cd3: Layer already exists
+881fc932939e: Layer already exists
+df11f9b3da94: Layer already exists
+0b37e07ea67c: Waiting
+1d2e4ad8990d: Waiting
+071409a40254: Layer already exists
+b9a939effc76: Waiting
+0b37e07ea67c: Waiting
+1d2e4ad8990d: Waiting
+b9a939effc76: Waiting
+59115c13acf0: Waiting
+5ebebfbfb8d7: Waiting
+1d2e4ad8990d: Waiting
+b9a939effc76: Waiting
+59115c13acf0: Waiting
+22761ce93d8d: Waiting
+5ebebfbfb8d7: Layer already exists
+0b37e07ea67c: Waiting
+0b37e07ea67c: Layer already exists
+1d2e4ad8990d: Layer already exists
+ae45fadb4bb4: Waiting
+b9a939effc76: Layer already exists
+59115c13acf0: Layer already exists
+1a0648b43d73: Waiting
+5cf4ea4b0789: Waiting
+22761ce93d8d: Waiting
+0dce6e671ed4: Waiting
+1a0648b43d73: Waiting
+5cf4ea4b0789: Waiting
+22761ce93d8d: Waiting
+0dce6e671ed4: Waiting
+ae45fadb4bb4: Waiting
+3d69efa6f69b: Waiting
+39f93cd0f91b: Waiting
+ae45fadb4bb4: Layer already exists
+285bef603b17: Waiting
+1a0648b43d73: Layer already exists
+5cf4ea4b0789: Layer already exists
+22761ce93d8d: Layer already exists
+0dce6e671ed4: Layer already exists
+3d69efa6f69b: Waiting
+39f93cd0f91b: Waiting
+285bef603b17: Waiting
+285bef603b17: Waiting
+3d69efa6f69b: Waiting
+39f93cd0f91b: Waiting
+285bef603b17: Waiting
+3d69efa6f69b: Waiting
+39f93cd0f91b: Waiting
+3d69efa6f69b: Layer already exists
+39f93cd0f91b: Layer already exists
+285bef603b17: Layer already exists
+0.5.119-fork.19: digest: sha256:2dc6849c6f291bcd1769aceb2bd8803f9fb3fbced983769aaebc4cc509782d1b size: 856

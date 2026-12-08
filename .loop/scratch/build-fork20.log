@@ -1,0 +1,531 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.16kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 2.1s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:22.23.4-alpine
+#5 ...
+
+#6 [auth] library/node:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:22.23.4-alpine
+#5 DONE 1.7s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 477B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [runner  1/16] FROM docker.io/library/node:22.23.4-alpine@sha256:0e1754758c2df4cfa3e68d59e2e1b7374bb7fd9ea6328eaaacf15cc934af8202
+#9 resolve docker.io/library/node:22.23.4-alpine@sha256:0e1754758c2df4cfa3e68d59e2e1b7374bb7fd9ea6328eaaacf15cc934af8202 0.0s done
+#9 DONE 0.0s
+
+#10 [runner  2/16] WORKDIR /app
+#10 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 447.48kB 0.2s done
+#8 DONE 0.2s
+
+#11 [base 3/3] RUN if [ "dl-cdn.alpinelinux.org" != "dl-cdn.alpinelinux.org" ]; then       sed -i "s|dl-cdn.alpinelinux.org|dl-cdn.alpinelinux.org|g" /etc/apk/repositories;     fi
+#11 CACHED
+
+#12 [builder 1/6] RUN apk add --no-cache python3 make g++ linux-headers
+#12 CACHED
+
+#13 [runner  3/16] RUN if [ "dl-cdn.alpinelinux.org" != "dl-cdn.alpinelinux.org" ]; then       sed -i "s|dl-cdn.alpinelinux.org|dl-cdn.alpinelinux.org|g" /etc/apk/repositories;     fi
+#13 DONE 0.3s
+
+#14 [builder 2/6] COPY package.json ./
+#14 DONE 0.1s
+
+#15 [builder 3/6] RUN --mount=type=cache,target=/root/.npm     npm install       --registry="https://registry.npmjs.org/"       --fetch-retries=5       --fetch-retry-factor=2       --fetch-retry-mintimeout=10000       --fetch-retry-maxtimeout=120000       --fetch-timeout=300000
+#15 26.45 npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+#15 27.71 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#15 30.67 
+#15 30.67 added 561 packages, and audited 568 packages in 30s
+#15 30.67 
+#15 30.67 190 packages are looking for funding
+#15 30.67   run `npm fund` for details
+#15 30.67 
+#15 30.67 found 0 vulnerabilities
+#15 DONE 30.9s
+
+#16 [builder 4/6] COPY . ./
+#16 DONE 1.2s
+
+#17 [builder 5/6] RUN npm run build
+#17 0.429 
+#17 0.429 > 9router-app@0.5.119-fork.20 build
+#17 0.429 > next build --webpack
+#17 0.429 
+#17 1.066 ▲ Next.js 16.4.6 (webpack)
+#17 1.094 ✓ Running next.config.mjs took 27ms
+#17 1.141 - Experiments (use with caution):
+#17 1.142   · optimizePackageImports
+#17 1.142   · proxyClientMaxBodySize: "128mb"
+#17 1.142 
+#17 1.209   Creating an optimized production build ...
+#17 37.54 ✓ Compiled successfully in 35.5s
+#17 37.54   Running TypeScript ...
+#17 37.56   Finished TypeScript in 16ms ...
+#17 37.56   Collecting page data using 15 workers ...
+#17 38.94 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 38.97 [DB][migrate] applied #1 initial
+#17 38.97 [DB][migrate] applied #7 prompt-templates
+#17 38.97 [DB][migrate] applied #8 tpm-limit
+#17 38.97 [DB][migrate] applied #9 api-key-fingerprint
+#17 38.98 [DB][migrate] applied #10 team-members
+#17 38.98 [DB][migrate] applied #11 member-areas
+#17 38.98 [DB][migrate] applied #12 member-owned-rows
+#17 38.98 [DB][migrate] applied #13 usage-task-id
+#17 39.56 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.59 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.59 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.60 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.61 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.63 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.63 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.64 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.65 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.66 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.66 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.66 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.68 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 39.71 [DB] Driver: better-sqlite3 | file: /root/.9router/db/data.sqlite
+#17 42.35   Generating static pages using 15 workers (0/156) ...
+#17 42.46   Generating static pages using 15 workers (39/156) 
+#17 42.46   Generating static pages using 15 workers (78/156) 
+#17 42.59   Generating static pages using 15 workers (117/156) 
+#17 43.96 ✓ Generating static pages using 15 workers (156/156) in 1615ms
+#17 45.21   Finalizing page optimization ...
+#17 45.21   Collecting build traces ...
+#17 63.46 
+#17 63.47 Route (app)
+#17 63.47 ┌ ○ /
+#17 63.47 ├ ○ /_not-found
+#17 63.47 ├ ƒ /api/auth/login
+#17 63.47 ├ ƒ /api/auth/logout
+#17 63.47 ├ ƒ /api/auth/oidc/callback
+#17 63.47 ├ ƒ /api/auth/oidc/start
+#17 63.47 ├ ƒ /api/auth/oidc/test
+#17 63.47 ├ ƒ /api/auth/reset-password
+#17 63.47 ├ ƒ /api/auth/saml/acs
+#17 63.47 ├ ƒ /api/auth/saml/metadata
+#17 63.47 ├ ƒ /api/auth/saml/start
+#17 63.47 ├ ƒ /api/auth/saml/test
+#17 63.47 ├ ƒ /api/auth/status
+#17 63.47 ├ ƒ /api/cli-tools/all-statuses
+#17 63.47 ├ ƒ /api/cli-tools/antigravity-mitm
+#17 63.47 ├ ƒ /api/cli-tools/antigravity-mitm/alias
+#17 63.47 ├ ƒ /api/cli-tools/claude-settings
+#17 63.47 ├ ƒ /api/cli-tools/cline-settings
+#17 63.47 ├ ƒ /api/cli-tools/codewhale-settings
+#17 63.47 ├ ƒ /api/cli-tools/codex-profiles
+#17 63.47 ├ ƒ /api/cli-tools/codex-settings
+#17 63.47 ├ ƒ /api/cli-tools/copilot-settings
+#17 63.47 ├ ƒ /api/cli-tools/cowork-mcp-registry
+#17 63.47 ├ ƒ /api/cli-tools/cowork-mcp-tools
+#17 63.47 ├ ƒ /api/cli-tools/cowork-settings
+#17 63.47 ├ ƒ /api/cli-tools/crush-settings
+#17 63.47 ├ ƒ /api/cli-tools/deepseek-tui-settings
+#17 63.47 ├ ƒ /api/cli-tools/devin-settings
+#17 63.47 ├ ƒ /api/cli-tools/droid-settings
+#17 63.47 ├ ƒ /api/cli-tools/forge-settings
+#17 63.47 ├ ƒ /api/cli-tools/grok-build-settings
+#17 63.47 ├ ƒ /api/cli-tools/hermes-profiles
+#17 63.47 ├ ƒ /api/cli-tools/hermes-settings
+#17 63.47 ├ ƒ /api/cli-tools/jcode-settings
+#17 63.47 ├ ƒ /api/cli-tools/kilo-settings
+#17 63.47 ├ ƒ /api/cli-tools/omp-settings
+#17 63.47 ├ ƒ /api/cli-tools/openclaw-settings
+#17 63.47 ├ ƒ /api/cli-tools/opencode-settings
+#17 63.47 ├ ƒ /api/cli-tools/pi-settings
+#17 63.47 ├ ƒ /api/cli-tools/smelt-settings
+#17 63.47 ├ ƒ /api/combos
+#17 63.47 ├ ƒ /api/combos/[id]
+#17 63.47 ├ ƒ /api/combos/presets
+#17 63.47 ├ ƒ /api/dashboard/chat/completions
+#17 63.47 ├ ƒ /api/headroom/extras
+#17 63.47 ├ ƒ /api/headroom/proxy/[...path]
+#17 63.47 ├ ƒ /api/headroom/restart
+#17 63.47 ├ ƒ /api/headroom/start
+#17 63.47 ├ ƒ /api/headroom/status
+#17 63.47 ├ ƒ /api/headroom/stop
+#17 63.47 ├ ƒ /api/health
+#17 63.47 ├ ƒ /api/health/breaker
+#17 63.47 ├ ƒ /api/health/matrix
+#17 63.47 ├ ƒ /api/health/shadow
+#17 63.47 ├ ƒ /api/init
+#17 63.47 ├ ƒ /api/keys
+#17 63.47 ├ ƒ /api/keys/[id]
+#17 63.47 ├ ƒ /api/keys/[id]/reset-budget
+#17 63.47 ├ ƒ /api/keys/[id]/reveal
+#17 63.47 ├ ƒ /api/locale
+#17 63.47 ├ ƒ /api/mcp/[plugin]/message
+#17 63.47 ├ ƒ /api/mcp/[plugin]/sse
+#17 63.47 ├ ƒ /api/media-providers/tts/deepgram/voices
+#17 63.47 ├ ƒ /api/media-providers/tts/elevenlabs/voices
+#17 63.47 ├ ƒ /api/media-providers/tts/inworld/voices
+#17 63.47 ├ ƒ /api/media-providers/tts/minimax/voices
+#17 63.47 ├ ƒ /api/media-providers/tts/voices
+#17 63.47 ├ ƒ /api/models
+#17 63.47 ├ ƒ /api/models/alias
+#17 63.47 ├ ƒ /api/models/availability
+#17 63.47 ├ ƒ /api/models/catalog-sync
+#17 63.47 ├ ƒ /api/models/custom
+#17 63.47 ├ ƒ /api/models/disabled
+#17 63.47 ├ ƒ /api/models/test
+#17 63.47 ├ ƒ /api/oauth/[provider]/[action]
+#17 63.47 ├ ƒ /api/oauth/codex/bulk-import
+#17 63.47 ├ ƒ /api/oauth/codex/import-token
+#17 63.47 ├ ƒ /api/oauth/commandcode/auto-import
+#17 63.47 ├ ƒ /api/oauth/cursor/auto-import
+#17 63.47 ├ ƒ /api/oauth/cursor/import
+#17 63.47 ├ ƒ /api/oauth/gitlab/pat
+#17 63.47 ├ ƒ /api/oauth/grok-cli/bulk-import
+#17 63.47 ├ ƒ /api/oauth/iflow/cookie
+#17 63.47 ├ ƒ /api/oauth/kiro/api-key
+#17 63.47 ├ ƒ /api/oauth/kiro/auto-import
+#17 63.47 ├ ƒ /api/oauth/kiro/import
+#17 63.47 ├ ƒ /api/oauth/kiro/import-cli-proxy
+#17 63.47 ├ ƒ /api/oauth/kiro/social-authorize
+#17 63.47 ├ ƒ /api/oauth/kiro/social-exchange
+#17 63.47 ├ ƒ /api/oauth/xiaomi-mimo/api-key
+#17 63.47 ├ ƒ /api/oauth/xiaomi-mimo/auto-import
+#17 63.47 ├ ƒ /api/oauth/xiaomi-mimo/login/start
+#17 63.47 ├ ƒ /api/oauth/xiaomi-mimo/login/status
+#17 63.47 ├ ƒ /api/oauth/zed/auto-import
+#17 63.47 ├ ƒ /api/oauth/zed/import
+#17 63.47 ├ ƒ /api/pricing
+#17 63.47 ├ ƒ /api/prompt-templates
+#17 63.47 ├ ƒ /api/prompt-templates/[id]
+#17 63.47 ├ ƒ /api/prompt-templates/[id]/versions
+#17 63.47 ├ ƒ /api/provider-nodes
+#17 63.47 ├ ƒ /api/provider-nodes/[id]
+#17 63.47 ├ ƒ /api/provider-nodes/validate
+#17 63.47 ├ ƒ /api/providers
+#17 63.47 ├ ƒ /api/providers/[id]
+#17 63.47 ├ ƒ /api/providers/[id]/models
+#17 63.47 ├ ƒ /api/providers/[id]/overrides
+#17 63.47 ├ ƒ /api/providers/[id]/test
+#17 63.47 ├ ƒ /api/providers/[id]/test-models
+#17 63.47 ├ ƒ /api/providers/client
+#17 63.47 ├ ƒ /api/providers/kilo/free-models
+#17 63.47 ├ ƒ /api/providers/suggested-models
+#17 63.47 ├ ƒ /api/providers/test-batch
+#17 63.47 ├ ƒ /api/providers/validate
+#17 63.47 ├ ƒ /api/providers/web-login
+#17 63.47 ├ ƒ /api/proxy-pools
+#17 63.47 ├ ƒ /api/proxy-pools/[id]
+#17 63.47 ├ ƒ /api/proxy-pools/[id]/test
+#17 63.47 ├ ƒ /api/proxy-pools/cloudflare-deploy
+#17 63.47 ├ ƒ /api/proxy-pools/deno-deploy
+#17 63.47 ├ ƒ /api/proxy-pools/netlify-deploy
+#17 63.47 ├ ƒ /api/proxy-pools/vercel-deploy
+#17 63.47 ├ ƒ /api/pxpipe/health
+#17 63.47 ├ ƒ /api/pxpipe/install
+#17 63.47 ├ ƒ /api/pxpipe/logs
+#17 63.47 ├ ƒ /api/pxpipe/restart
+#17 63.47 ├ ƒ /api/pxpipe/start
+#17 63.47 ├ ƒ /api/pxpipe/stats
+#17 63.47 ├ ƒ /api/pxpipe/status
+#17 63.47 ├ ƒ /api/pxpipe/stop
+#17 63.47 ├ ƒ /api/settings
+#17 63.47 ├ ƒ /api/settings/database
+#17 63.47 ├ ƒ /api/settings/proxy-test
+#17 63.47 ├ ƒ /api/settings/require-login
+#17 63.47 ├ ƒ /api/shutdown
+#17 63.47 ├ ƒ /api/tags
+#17 63.47 ├ ƒ /api/team/members
+#17 63.47 ├ ƒ /api/translator/console-logs
+#17 63.47 ├ ƒ /api/translator/console-logs/stream
+#17 63.47 ├ ƒ /api/translator/load
+#17 63.47 ├ ƒ /api/translator/save
+#17 63.47 ├ ƒ /api/translator/send
+#17 63.47 ├ ƒ /api/translator/translate
+#17 63.47 ├ ƒ /api/tunnel/disable
+#17 63.47 ├ ƒ /api/tunnel/enable
+#17 63.47 ├ ƒ /api/tunnel/status
+#17 63.47 ├ ƒ /api/tunnel/tailscale-check
+#17 63.47 ├ ƒ /api/tunnel/tailscale-disable
+#17 63.47 ├ ƒ /api/tunnel/tailscale-enable
+#17 63.47 ├ ƒ /api/tunnel/tailscale-install
+#17 63.47 ├ ƒ /api/usage/[connectionId]
+#17 63.47 ├ ƒ /api/usage/[connectionId]/claude-reset
+#17 63.47 ├ ƒ /api/usage/[connectionId]/codex-reset-credits
+#17 63.47 ├ ƒ /api/usage/chart
+#17 63.47 ├ ƒ /api/usage/fallbacks
+#17 63.47 ├ ƒ /api/usage/history
+#17 63.47 ├ ƒ /api/usage/latency
+#17 63.47 ├ ƒ /api/usage/logs
+#17 63.47 ├ ƒ /api/usage/projects
+#17 63.47 ├ ƒ /api/usage/providers
+#17 63.47 ├ ƒ /api/usage/request-details
+#17 63.47 ├ ƒ /api/usage/request-details/[id]/replay
+#17 63.47 ├ ƒ /api/usage/request-logs
+#17 63.47 ├ ƒ /api/usage/stats
+#17 63.47 ├ ƒ /api/usage/stream
+#17 63.47 ├ ƒ /api/usage/tasks
+#17 63.47 ├ ƒ /api/v1
+#17 63.47 ├ ƒ /api/v1/api/chat
+#17 63.47 ├ ƒ /api/v1/audio/speech
+#17 63.47 ├ ƒ /api/v1/audio/transcriptions
+#17 63.47 ├ ƒ /api/v1/audio/voices
+#17 63.47 ├ ƒ /api/v1/chat/completions
+#17 63.47 ├ ƒ /api/v1/embeddings
+#17 63.47 ├ ƒ /api/v1/images/generations
+#17 63.47 ├ ƒ /api/v1/messages
+#17 63.47 ├ ƒ /api/v1/messages/count_tokens
+#17 63.47 ├ ƒ /api/v1/models
+#17 63.47 ├ ƒ /api/v1/models/[...model]
+#17 63.47 ├ ƒ /api/v1/models/info
+#17 63.47 ├ ƒ /api/v1/responses
+#17 63.47 ├ ƒ /api/v1/responses/compact
+#17 63.47 ├ ƒ /api/v1/search
+#17 63.47 ├ ƒ /api/v1/systemone
+#17 63.47 ├ ƒ /api/v1/videos/[id]
+#17 63.47 ├ ƒ /api/v1/videos/edits
+#17 63.47 ├ ƒ /api/v1/videos/extensions
+#17 63.47 ├ ƒ /api/v1/videos/generations
+#17 63.47 ├ ƒ /api/v1/web/fetch
+#17 63.47 ├ ƒ /api/v1beta/models
+#17 63.47 ├ ƒ /api/v1beta/models/[...path]
+#17 63.47 ├ ƒ /api/version
+#17 63.47 ├ ƒ /api/version/shutdown
+#17 63.47 ├ ƒ /api/version/update
+#17 63.47 ├ ○ /callback
+#17 63.47 ├ ○ /dashboard
+#17 63.47 ├ ○ /dashboard/basic-chat
+#17 63.47 ├ ○ /dashboard/cli-tools
+#17 63.47 ├ ƒ /dashboard/cli-tools/[toolId]
+#17 63.47 ├ ○ /dashboard/combos
+#17 63.47 ├ ƒ /dashboard/console-log
+#17 63.47 ├ ○ /dashboard/endpoint
+#17 63.47 ├ ○ /dashboard/health
+#17 63.47 ├ ƒ /dashboard/media-providers/[kind]
+#17 63.47 ├ ƒ /dashboard/media-providers/[kind]/[id]
+#17 63.47 ├ ƒ /dashboard/media-providers/combo/[id]
+#17 63.47 ├ ○ /dashboard/media-providers/web
+#17 63.47 ├ ○ /dashboard/mitm
+#17 63.47 ├ ○ /dashboard/profile
+#17 63.47 ├ ○ /dashboard/prompts
+#17 63.47 ├ ○ /dashboard/providers
+#17 63.47 ├ ƒ /dashboard/providers/[id]
+#17 63.47 ├ ○ /dashboard/providers/new
+#17 63.47 ├ ○ /dashboard/proxy-pools
+#17 63.47 ├ ○ /dashboard/pxpipe
+#17 63.47 ├ ○ /dashboard/quota
+#17 63.47 ├ ○ /dashboard/settings/pricing
+#17 63.47 ├ ○ /dashboard/skills
+#17 63.47 ├ ○ /dashboard/team
+#17 63.47 ├ ○ /dashboard/token-saver
+#17 63.47 ├ ○ /dashboard/translator
+#17 63.47 ├ ○ /dashboard/usage
+#17 63.47 ├ ○ /landing
+#17 63.47 ├ ○ /login
+#17 63.47 └ ○ /manifest.webmanifest
+#17 63.47 
+#17 63.47 
+#17 63.47 ƒ Proxy (Middleware)
+#17 63.47 
+#17 63.47 ○  (Static)   prerendered as static content
+#17 63.47 ƒ  (Dynamic)  server-rendered on demand
+#17 63.47 
+#17 63.63 
+#17 63.63 > 9router-app@0.5.119-fork.20 postbuild
+#17 63.63 > node scripts/copy-standalone-assets.mjs
+#17 63.63 
+#17 63.70 [standalone-assets] Copied static assets to /app/.next/standalone/.next/static
+#17 63.72 [standalone-assets] Copied public assets to /app/.next/standalone/public
+#17 63.72 [standalone-assets] Copied custom-server.js to /app/.next/standalone/custom-server.js
+#17 63.73 npm notice
+#17 63.73 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#17 63.73 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#17 63.73 npm notice To update run: npm install -g npm@12.2.3
+#17 63.73 npm notice
+#17 DONE 64.0s
+
+#18 [builder 6/6] RUN --mount=type=cache,target=/root/.npm     mkdir -p /opt/lazy-runtime && cd /opt/lazy-runtime &&     npm init -y >/dev/null &&     npm install --no-save       --registry="https://registry.npmjs.org/"       --fetch-retries=5       --fetch-retry-factor=2       --fetch-retry-mintimeout=10000       --fetch-retry-maxtimeout=120000       --fetch-timeout=300000       wreq-js playwright-core
+#18 1.476 
+#18 1.476 added 3 packages, and audited 4 packages in 779ms
+#18 1.477 
+#18 1.477 found 0 vulnerabilities
+#18 DONE 1.6s
+
+#19 [runner  4/16] COPY --from=builder /app/public ./public
+#19 DONE 0.2s
+
+#20 [runner  5/16] COPY --from=builder /app/.next/static ./.next/static
+#20 DONE 0.1s
+
+#21 [runner  6/16] COPY --from=builder /app/.next/standalone ./
+#21 DONE 0.3s
+
+#22 [runner  7/16] COPY --from=builder /app/custom-server.js ./custom-server.js
+#22 DONE 0.1s
+
+#23 [runner  8/16] COPY --from=builder /app/open-sse ./open-sse
+#23 DONE 0.1s
+
+#24 [runner  9/16] COPY --from=builder /app/src/mitm ./src/mitm
+#24 DONE 0.1s
+
+#25 [runner 10/16] COPY --from=builder /app/node_modules/node-forge ./node_modules/node-forge
+#25 DONE 0.1s
+
+#26 [runner 11/16] COPY --from=builder /app/node_modules/next ./node_modules/next
+#26 DONE 0.6s
+
+#27 [runner 12/16] COPY --from=builder /app/node_modules/sql.js ./node_modules/sql.js
+#27 DONE 0.1s
+
+#28 [runner 13/16] COPY --from=builder /app/node_modules/node-machine-id ./node_modules/node-machine-id
+#28 DONE 0.1s
+
+#29 [runner 14/16] COPY --from=builder /opt/lazy-runtime/node_modules/. ./node_modules/
+#29 DONE 0.1s
+
+#30 [runner 15/16] RUN mkdir -p /app/data && chown -R node:node /app &&   mkdir -p /app/data-home && chown node:node /app/data-home &&   ln -sf /app/data-home /root/.9router 2>/dev/null || true
+#30 DONE 0.8s
+
+#31 [runner 16/16] RUN apk add --no-cache su-exec ffmpeg &&   printf '#!/bin/sh\nchown -R node:node /app/data /app/data-home 2>/dev/null\nexec su-exec node "$@"\n' > /entrypoint.sh &&   chmod +x /entrypoint.sh
+#31 1.698 (  1/106) Installing libSvtAv1Enc (4.1.0-r0)
+#31 2.711 (  2/106) Installing aom-libs (3.14.1-r0)
+#31 3.839 (  3/106) Installing libxau (1.0.12-r0)
+#31 3.863 (  4/106) Installing libmd (1.2.0-r0)
+#31 3.886 (  5/106) Installing libbsd (0.12.2-r0)
+#31 3.918 (  6/106) Installing libxdmcp (1.1.5-r1)
+#31 3.940 (  7/106) Installing libxcb (1.17.0-r2)
+#31 4.050 (  8/106) Installing libx11 (1.8.14-r0)
+#31 4.366 (  9/106) Installing hwdata-pci (0.408-r0)
+#31 4.555 ( 10/106) Installing libpciaccess (0.19-r0)
+#31 4.582 ( 11/106) Installing libdrm (2.4.134-r0)
+#31 4.662 ( 12/106) Installing libxext (1.3.7-r0)
+#31 4.691 ( 13/106) Installing libxfixes (6.0.2-r0)
+#31 4.712 ( 14/106) Installing libffi (3.8.1-r0)
+#31 4.736 ( 15/106) Installing wayland-libs-client (1.25.0-r0)
+#31 4.762 ( 16/106) Installing libva (2.23.0-r0)
+#31 4.801 ( 17/106) Installing libvdpau (1.5-r4)
+#31 4.843 ( 18/106) Installing libvpl (2.15.0-r1)
+#31 4.915 ( 19/106) Installing ffmpeg-libavutil (8.1.3-r0)
+#31 5.098 ( 20/106) Installing libdav1d (1.5.3-r0)
+#31 5.387 ( 21/106) Installing brotli-libs (1.2.1-r0)
+#31 5.592 ( 22/106) Installing libhwy (1.3.0-r0)
+#31 5.622 ( 23/106) Installing lcms2 (2.19-r0)
+#31 5.713 ( 24/106) Installing libjxl (0.11.2-r1)
+#31 6.568 ( 25/106) Installing lame-libs (3.100-r5)
+#31 6.639 ( 26/106) Installing opus (1.6.1-r0)
+#31 6.791 ( 27/106) Installing rav1e-libs (0.8.1-r0)
+#31 7.245 ( 28/106) Installing libgomp (15.2.0-r5)
+#31 7.335 ( 29/106) Installing soxr (0.1.3-r7)
+#31 7.386 ( 30/106) Installing ffmpeg-libswresample (8.1.3-r0)
+#31 7.427 ( 31/106) Installing libogg (1.3.6-r0)
+#31 7.453 ( 32/106) Installing libtheora (1.2.0-r1)
+#31 7.736 ( 33/106) Installing libvorbis (1.3.7-r2)
+#31 7.861 ( 34/106) Installing libvpx (1.15.2-r1)
+#31 8.360 ( 35/106) Installing libsharpyuv (1.6.0-r0)
+#31 8.383 ( 36/106) Installing libwebp (1.6.0-r0)
+#31 8.482 ( 37/106) Installing libwebpmux (1.6.0-r0)
+#31 8.508 ( 38/106) Installing x264-libs (0.164.3108-r1)
+#31 8.913 ( 39/106) Installing numactl (2.0.19-r0)
+#31 8.941 ( 40/106) Installing x265-libs (4.1-r0)
+#31 11.29 ( 41/106) Installing xvidcore (1.3.7-r2)
+#31 11.35 ( 42/106) Installing ffmpeg-libavcodec (8.1.3-r0)
+#31 16.09 ( 43/106) Installing alsa-lib (1.2.15.3-r0)
+#31 16.41 ( 44/106) Installing libexpat (2.11.0-r0)
+#31 16.46 ( 45/106) Installing libbz2 (1.0.8-r6)
+#31 16.50 ( 46/106) Installing libpng (1.6.59-r0)
+#31 16.55 ( 47/106) Installing freetype (2.14.3-r0)
+#31 16.75 ( 48/106) Installing fontconfig (2.17.1-r1)
+#31 16.83 ( 49/106) Installing fribidi (1.0.16-r3)
+#31 16.86 ( 50/106) Installing libintl (1.0-r0)
+#31 16.89 ( 51/106) Installing libeconf (0.8.3-r0)
+#31 16.92 ( 52/106) Installing libblkid (2.42.3-r1)
+#31 17.00 ( 53/106) Installing libmount (2.42.3-r1)
+#31 17.07 ( 54/106) Installing pcre2 (10.49-r0)
+#31 17.22 ( 55/106) Installing glib (2.88.4-r0)
+#31 18.16 ( 56/106) Installing graphite2 (1.3.14-r6)
+#31 18.23 ( 57/106) Installing harfbuzz (13.2.1-r0)
+#31 18.60 ( 58/106) Installing libunibreak (6.1-r0)
+#31 18.64 ( 59/106) Installing libass (0.17.4-r1)
+#31 18.69 ( 60/106) Installing libudfread (1.2.0-r1)
+#31 18.71 ( 61/106) Installing libbluray (1.4.0-r0)
+#31 18.79 ( 62/106) Installing libdvdcss (1.4.3-r0)
+#31 18.81 ( 63/106) Installing libdvdread (6.1.3-r2)
+#31 18.85 ( 64/106) Installing libdvdnav (6.1.1-r1)
+#31 18.89 ( 65/106) Installing mpg123-libs (1.33.5-r0)
+#31 18.98 ( 66/106) Installing libopenmpt (0.8.10-r0)
+#31 19.28 ( 67/106) Installing cjson (1.7.19-r1)
+#31 19.31 ( 68/106) Installing mbedtls3 (3.6.8-r0)
+#31 19.56 ( 69/106) Installing librist (0.2.15-r0)
+#31 19.60 ( 70/106) Installing libsrt (1.5.3-r1)
+#31 19.75 ( 71/106) Installing libssh (0.12.2-r0)
+#31 19.86 ( 72/106) Installing xz-libs (5.8.4-r0)
+#31 19.92 ( 73/106) Installing libxml2 (2.13.9-r3)
+#31 20.15 ( 74/106) Installing libsodium (1.0.22-r0)
+#31 20.25 ( 75/106) Installing libzmq (4.3.5-r2)
+#31 20.38 ( 76/106) Installing ffmpeg-libavformat (8.1.3-r0)
+#31 21.13 ( 77/106) Installing serd-libs (0.32.8-r0)
+#31 21.16 ( 78/106) Installing zix-libs (0.8.0-r0)
+#31 21.20 ( 79/106) Installing sord-libs (0.16.22-r0)
+#31 21.22 ( 80/106) Installing sratom (0.6.20-r0)
+#31 21.25 ( 81/106) Installing lilv-libs (0.24.26-r1)
+#31 21.29 ( 82/106) Installing libdovi (3.3.2-r0)
+#31 21.39 ( 83/106) Installing spirv-tools (1.4.341.0-r0)
+#31 22.25 ( 84/106) Installing glslang-libs (1.4.341.0-r0)
+#31 22.74 ( 85/106) Installing shaderc (2026.1-r0)
+#31 22.81 ( 86/106) Installing vulkan-loader (1.4.347-r0)
+#31 22.93 ( 87/106) Installing libplacebo (7.360.1-r0)
+#31 23.15 ( 88/106) Installing ffmpeg-libswscale (8.1.3-r0)
+#31 23.55 ( 89/106) Installing vidstab (1.1.1-r0)
+#31 23.58 ( 90/106) Installing zimg (3.0.6-r0)
+#31 23.73 ( 91/106) Installing ffmpeg-libavfilter (8.1.3-r0)
+#31 24.78 ( 92/106) Installing libasyncns (0.8-r5)
+#31 24.80 ( 93/106) Installing dbus-libs (1.16.2-r2)
+#31 24.87 ( 94/106) Installing libltdl (2.6.0-r1)
+#31 24.90 ( 95/106) Installing orc (0.4.41-r0)
+#31 25.00 ( 96/106) Installing libflac (1.4.3-r2)
+#31 25.12 ( 97/106) Installing libsndfile (1.2.2-r2)
+#31 25.24 ( 98/106) Installing speexdsp (1.2.1-r2)
+#31 25.27 ( 99/106) Installing tdb-libs (1.4.15-r1)
+#31 25.31 (100/106) Installing libpulse (17.0-r7)
+#31 25.56 (101/106) Installing libjpeg-turbo (3.1.3-r0)
+#31 25.66 (102/106) Installing json-c (0.18-r1)
+#31 25.69 (103/106) Installing v4l-utils-libs (1.32.0-r1)
+#31 25.79 (104/106) Installing ffmpeg-libavdevice (8.1.3-r0)
+#31 25.82 (105/106) Installing ffmpeg (8.1.3-r0)
+#31 25.95 (106/106) Installing su-exec (0.3-r0)
+#31 25.97 Executing busybox-1.37.0-r31.trigger
+#31 25.98 Executing glib-2.88.4-r0.trigger
+#31 25.98 OK: 135.6 MiB in 125 packages
+#31 DONE 26.1s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 12.1s done
+#32 exporting manifest sha256:f278d06843c6d8cb49dc5d1c1c28577b17c32dbf8eb9fd7efccb3682849af441 done
+#32 exporting config sha256:e63e21205486adfc795af965b17e1cd6ecaeaf374f0b2c3685cfbbe471ce54d7 done
+#32 exporting attestation manifest sha256:3880dd87e4d0ba0a89a908bd6c8608f35c2d8d3aaedd9526f27c052f94cfc3de 0.0s done
+#32 exporting manifest list sha256:5ff4bfdec8473146524cb78b40aaf25ec28cb69e4b9993167d4262521783371d 0.0s done
+#32 naming to docker.io/teamdevfotre/9router:0.5.119-fork.20 done
+#32 unpacking to docker.io/teamdevfotre/9router:0.5.119-fork.20
+#32 unpacking to docker.io/teamdevfotre/9router:0.5.119-fork.20 4.8s done
+#32 DONE 16.9s
