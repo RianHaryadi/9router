@@ -84,6 +84,27 @@ describe("apiKeys access columns: upgrade from the previous schema", () => {
     expect((await db.getApiKeyById(created.id)).access).toEqual({ restricted: false, allow: [] });
   });
 
+  it("round-trips every API key policy and restores legacy defaults", async () => {
+    writeLegacyDb(tempDir);
+    const { db, adapter } = await boot();
+    await db.updateApiKey("k1", {
+      note: "policy note", limit: { type: "tokens", value: 12345, reset: "daily" },
+      expiresAt: "2030-01-01T00:00:00.000Z", budgetLimitCents: 500,
+      budgetPeriod: "monthly", rpmLimit: 12, tpmLimit: 345,
+      access: { restricted: true, allow: ["Main"] },
+    });
+    adapter.run(`UPDATE apiKeys SET budgetStartedAt = ?, budgetSpentCents = ? WHERE id = ?`, ["2026-12-01T00:00:00.000Z", 123, "k1"]);
+    const before = await db.getApiKeys();
+    const dump = await db.exportDb();
+    await db.importDb(dump);
+    expect(await db.getApiKeys()).toEqual(before);
+    await db.importDb({ apiKeys: [{ id: "legacy", key: "test-legacy-key", name: "legacy" }] });
+    expect(await db.getApiKeyById("legacy")).toMatchObject({
+      limit: null, expiresAt: null, budgetLimitCents: null, budgetPeriod: "monthly",
+      budgetStartedAt: null, budgetSpentCents: 0, rpmLimit: 0, tpmLimit: 0,
+    });
+  });
+
   it("export/import round-trips access; a backup without access restores unrestricted; malformed access is refused", async () => {
     writeLegacyDb(tempDir);
     const { db } = await boot();
