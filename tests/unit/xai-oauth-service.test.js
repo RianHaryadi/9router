@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The OAuth provider modules import open-sse/utils/proxyFetch.js, which
 // replaces globalThis.fetch as an IMPORT side effect. A mock installed before
@@ -19,6 +19,12 @@ async function importThenMock(modulePath, payloads) {
 }
 
 describe("xai/oauth service", () => {
+  // Warm the full provider graph outside test deadlines; cold transforms can
+  // outlive a timed-out test and overwrite the next test's fetch mock.
+  beforeAll(async () => {
+    await import("../../src/lib/oauth/providers.js");
+  }, 30000);
+
   beforeEach(() => {
     vi.resetModules();
     vi.restoreAllMocks();
