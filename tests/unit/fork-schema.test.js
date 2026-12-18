@@ -11,7 +11,7 @@ import {
 } from "../../src/lib/db/repos/metricsRepo.js";
 
 describe("fork schema v4/v5 — observability + per-key budget + request identity", () => {
-  it("bumps SCHEMA_VERSION to 13", () => {
+  it("bumps SCHEMA_VERSION to 14", () => {
     // v4 added apiKeys budget columns (budgetLimitCents/budgetPeriod/
     // budgetStartedAt/budgetSpentCents) for the per-key monthly budget feature
     // (Fase 2). v5 added usageHistory.requestId so a request that reports no
@@ -21,7 +21,7 @@ describe("fork schema v4/v5 — observability + per-key budget + request identit
     // promptTemplates, so a teammate owns the rows they create. v13 added
     // usageHistory.taskId, so the spend of one agent task can be answered.
     // Version bumps +1 every schema change per schema.js contract.
-    expect(SCHEMA_VERSION).toBe(13);
+    expect(SCHEMA_VERSION).toBe(14);
   });
 
   it("adds taskId to usageHistory and indexes it", () => {

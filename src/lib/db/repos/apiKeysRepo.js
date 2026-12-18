@@ -4,6 +4,15 @@ import { getAdapter } from "../driver.js";
 import { keyAccessFromColumns, keyAccessToColumns } from "@/shared/utils/keyAccess.js";
 import { KEY_ACCESS_UNRESTRICTED } from "@/shared/constants/keyAccess.js";
 import { apiKeyFingerprint } from "@/shared/utils/apiKeyFingerprint.js";
+import { isKeyExpired, limitPeriodBounds } from "@/shared/utils/keyLimits.js";
+
+function limitFromColumns(row) {
+  return row.limitType && row.limitValue > 0 ? { type: row.limitType, value: row.limitValue, reset: row.limitReset || "never" } : null;
+}
+
+function limitToColumns(limit) {
+  return limit ? [limit.type, limit.value, limit.reset] : [null, null, null];
+}
 
 function rowToKey(row) {
   if (!row) return null;
@@ -14,6 +23,9 @@ function rowToKey(row) {
     // key, so a DB file or backup never carries a team's secret in plain text.
     keyRef: row.keyRef || apiKeyFingerprint(row.key),
     name: row.name,
+    note: row.note || null,
+    limit: limitFromColumns(row),
+    expiresAt: row.expiresAt || null,
     machineId: row.machineId,
     isActive: row.isActive === 1 || row.isActive === true,
     createdAt: row.createdAt,
@@ -66,7 +78,7 @@ export async function getDashboardChatApiKey() {
   return row && (row.isActive === 1 || row.isActive === true) ? row.key : null;
 }
 
-export async function createApiKey(name, machineId) {
+export async function createApiKey(name, machineId, limits = {}) {
   if (!machineId) throw new Error("machineId is required");
   const db = await getAdapter();
   const { generateApiKeyWithMachine } = await import("@/shared/utils/apiKey");
@@ -74,6 +86,9 @@ export async function createApiKey(name, machineId) {
   const apiKey = {
     id: uuidv4(),
     name,
+    note: null,
+    limit: limits.limit || null,
+    expiresAt: limits.expiresAt || null,
     key: result.key,
     keyRef: apiKeyFingerprint(result.key),
     machineId,
@@ -85,8 +100,8 @@ export async function createApiKey(name, machineId) {
   };
   const cols = keyAccessToColumns(KEY_ACCESS_UNRESTRICTED);
   db.run(
-    `INSERT INTO apiKeys(id, key, keyRef, name, machineId, isActive, createdAt, accessRestricted, accessAllow) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [apiKey.id, apiKey.key, apiKey.keyRef, apiKey.name, apiKey.machineId, 1, apiKey.createdAt, cols.accessRestricted, cols.accessAllow]
+    `INSERT INTO apiKeys(id, key, keyRef, name, machineId, isActive, createdAt, accessRestricted, accessAllow, note, limitType, limitValue, limitReset, expiresAt) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [apiKey.id, apiKey.key, apiKey.keyRef, apiKey.name, apiKey.machineId, 1, apiKey.createdAt, cols.accessRestricted, cols.accessAllow, apiKey.note, ...limitToColumns(apiKey.limit), apiKey.expiresAt]
   );
   return apiKey;
 }
@@ -120,8 +135,8 @@ export async function updateApiKey(id, data) {
     const budgetSpentCents = row.budgetSpentCents != null ? row.budgetSpentCents : 0;
 
     db.run(
-      `UPDATE apiKeys SET key = ?, keyRef = ?, name = ?, machineId = ?, isActive = ?, accessRestricted = ?, accessAllow = ?, budgetLimitCents = ?, budgetPeriod = ?, budgetStartedAt = ?, budgetSpentCents = ?, rpmLimit = ?, tpmLimit = ? WHERE id = ?`,
-      [merged.key, apiKeyFingerprint(merged.key), merged.name, merged.machineId, merged.isActive ? 1 : 0, cols.accessRestricted, cols.accessAllow, budgetLimitCents, budgetPeriod, budgetStartedAt, budgetSpentCents, rpmLimit, tpmLimit, id]
+      `UPDATE apiKeys SET key = ?, keyRef = ?, name = ?, machineId = ?, isActive = ?, accessRestricted = ?, accessAllow = ?, budgetLimitCents = ?, budgetPeriod = ?, budgetStartedAt = ?, budgetSpentCents = ?, rpmLimit = ?, tpmLimit = ?, note = ?, limitType = ?, limitValue = ?, limitReset = ?, expiresAt = ? WHERE id = ?`,
+      [merged.key, apiKeyFingerprint(merged.key), merged.name, merged.machineId, merged.isActive ? 1 : 0, cols.accessRestricted, cols.accessAllow, budgetLimitCents, budgetPeriod, budgetStartedAt, budgetSpentCents, rpmLimit, tpmLimit, merged.note || null, ...limitToColumns(merged.limit), merged.expiresAt || null, id]
     );
     result = rowToKey(db.get(`SELECT * FROM apiKeys WHERE id = ?`, [id]));
   });
@@ -134,10 +149,21 @@ export async function deleteApiKey(id) {
   return (res?.changes ?? 0) > 0;
 }
 
+export async function getApiKeyPeriodUsage(key, reset, now = new Date()) {
+  const db = await getAdapter();
+  const { start } = limitPeriodBounds(reset, now);
+  const fingerprint = apiKeyFingerprint(key);
+  const row = db.get(
+    `SELECT COALESCE(SUM(cost), 0) AS cost, COALESCE(SUM(promptTokens + completionTokens), 0) AS tokens FROM usageHistory WHERE (apiKey = ? OR apiKey = ?)${start ? " AND julianday(timestamp) >= julianday(?)" : ""}`,
+    start ? [key, fingerprint, start.toISOString()] : [key, fingerprint]
+  );
+  return { cost: row?.cost || 0, tokens: row?.tokens || 0 };
+}
+
 export async function validateApiKey(key) {
   const db = await getAdapter();
-  const row = db.get(`SELECT isActive FROM apiKeys WHERE key = ?`, [key]);
-  if (!row) return false;
+  const row = db.get(`SELECT isActive, expiresAt FROM apiKeys WHERE key = ?`, [key]);
+  if (!row || isKeyExpired(row)) return false;
   return row.isActive === 1 || row.isActive === true;
 }
 
